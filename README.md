@@ -4,7 +4,7 @@ Turns a video into a single image by taking the middle column of pixels from fra
 
 ## Use it in the browser
 
-Open the live page: **testlink**
+Open the live page: **https://154k-r.github.io/FaceUnwrapper/**
 
 1. Choose a video file.
 2. Set the image width (default 1920).
