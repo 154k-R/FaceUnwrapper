@@ -1,0 +1,157 @@
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f4;
+  --ink: #14202b;
+  --muted: #55636f;
+  --panel: #ffffff;
+  --line: #c9d1d8;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --err: #b42318;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10171d;
+    --ink: #e6ecf0;
+    --muted: #94a3af;
+    --panel: #18222a;
+    --line: #2c3a45;
+    --accent: #2dd4bf;
+    --accent-ink: #062521;
+    --err: #f97066;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  max-width: 62ch;
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input[type="file"],
+input[type="number"] {
+  padding: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+}
+
+input[type="number"] {
+  width: 8rem;
+}
+
+button,
+a.button {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  color: var(--accent-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#status {
+  min-height: 1.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+#status.error {
+  color: var(--err);
+}
+
+.result {
+  display: none;
+}
+
+.result.on {
+  display: block;
+}
+
+.scroll {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.actions {
+  display: none;
+  margin-top: 1rem;
+}
+
+.actions.on {
+  display: block;
+}
+
+footer {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

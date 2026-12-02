@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>154k's Face Unwrapper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>154k's Face Unwrapper</h1>
+    <p>
+      Upload a video of your face while slowly rotating from looking ~90° left to ~90° right. 
+      This will transform the video into an unwrapped texture image. 
+      Your head should preferably take almost all vertical space of the video. 
+      Try rotating with a constant speed while keeping your head at the same spot.
+    </p>
+    <p>
+      Everything is ran locally in your browser. Your video is never uploaded.
+    </p>
+
+    <form id="form">
+      <label>
+        Video file
+        <input id="file" type="file" accept="video/*" required>
+      </label>
+      <label>
+        Image width (pixels)
+        <input id="width" type="number" min="1" max="8000" value="1920" required>
+      </label>
+      <button id="go" type="submit">Create image</button>
+    </form>
+
+    <p id="status" role="status"></p>
+
+    <section id="result" class="result">
+      <div class="scroll">
+        <canvas id="canvas" width="1" height="1"></canvas>
+      </div>
+      <div id="actions" class="actions">
+        <a id="download" class="button" href="#">Download PNG</a>
+      </div>
+    </section>
+
+    <footer>
+      Browsers can only open formats they support, usually MP4 (H.264), WebM and MOV.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
